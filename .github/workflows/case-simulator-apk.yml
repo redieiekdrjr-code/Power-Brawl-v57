@@ -44,6 +44,21 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           echo "Android project found at: $PROJECT_DIR"
 
+      - name: Align Java and Kotlin JVM targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >> "$PROJECT_DIR/app/build.gradle.kts" <<'EOF'
+
+          // Keep Java and Kotlin bytecode targets aligned for Android builds.
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          EOF
+
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
